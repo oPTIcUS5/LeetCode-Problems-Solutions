@@ -23,11 +23,11 @@ class Solution:
         return output_list
 
     def running_sum_noList(self, nums: list[int]) -> list[int]:
-        acumulado = 0
+        accumulated = 0
 
         for i in range(len(nums)):
-            acumulado += nums[i]
-            nums[i] = acumulado
+            accumulated += nums[i]
+            nums[i] = accumulated
 
         return nums
 
