@@ -1,0 +1,192 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath, mathtools, amssymb, mathrsfs}
+\usepackage[ruled, vlined, linesnumbered]{algorithm2e}
+\usepackage{listings}
+
+
+\begin{document}
+\begin{titlepage}
+    \centering
+
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\huge\bfseries LeetCode Ejercicios \par}
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+
+    {\Large\itshape Notas\par}
+
+    \vfill
+
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushleft}
+            \textbf{Presenta:}\\
+            Axel Ivan Verastegui Patino\\
+            Matrícula: 1234567
+        \end{flushleft}
+    \end{minipage}
+\end{titlepage}
+
+\newpage
+\section{Introducción}
+Este documento esta hecho para recapitular los ejercicios de LeetCode que he estado 
+haciendo desde el día 14/12/2026.\\
+
+Cada sección estará documentada con el siguiente formato:
+\begin{itemize}
+    \item Descripción del problema
+    \item Pseudocodigo
+    \item Código (en Python)
+    \item Preguntas de razonamiento
+\end{itemize}
+
+Siéntase libre de usar este documento para el uso que usted guste.
+
+\section{Complejidad Algorítmica}
+En esta seccion abordaremos la complejidad algoritmica que podemos tener.
+
+\newpage
+\section{Nivel 1 - Logica algortimica}
+\subsection{Running Sum of 1d Array}
+\subsubsection{Descripción del Problema}
+Dado un arreglo de enteros (nums) devuelve un arreglo donde cada posición contiene la
+suma acumulada de los elementos desde el inicio hasta la posición.\\
+
+Ejemplo:\\
+\begin{center}
+    \textbf{Entrada}: [1, 2, 3, 4]\\
+    \textbf{Salida}: [1, 3, 5, 9]\\
+\end{center}
+
+Restricciones:
+$$1 \leq nums.length \leq 1000$$
+$$-10 ^ 6 \leq nums[i] \leq 10 ^ 6$$
+
+
+\subsubsection{Razonamiento Inicial}
+Contenido
+
+\subsubsection{Pseudocódigo}
+\begin{algorithm}[H]
+\SetAlgoLined
+\KwData{Lista de elementos $Nums$}
+\KwResult{Lista de numeros $Sums$}
+ $accumulated \leftarrow 0$\;
+ $outputList \leftarrow list[]$\;
+ \For{$i \leftarrow 1$ \KwTo $Nums.length$}{
+  acumulado += Nums[i];\\
+  agregar(outputList, acumulado);
+ }
+ \Return{$outputList$}
+ \caption{Running Sum of 1D Array}
+\end{algorithm}
+
+\newpage
+\subsubsection{Código}
+\begin{lstlisting}[language=Python, caption=Running Sum of 1D Array]
+def return_sum(nums: list[int]) -> list[int]:
+    accumulated = 0
+    output_list = []
+
+    for i in range(len(nums)):
+        accumulated += nums[i]
+        output_list.append(accumulated)
+
+    return output_list
+\end{lstlisting}
+
+
+\subsubsection{Analisis de Comlejidad}
+
+
+\subsubsection{Optimizacion Algoritmica}
+
+
+\subsubsection{Preguntas de razonamiento}
+\begin{itemize}
+    \item \textbf{¿Cuál es la complejidad temporal de tu algoritmo y por qué?}
+    
+            $\Theta(n)$, esto se debe al unico ciclo lineal que hay, el cual recorre todo
+            el arreglo.
+            
+    \item \textbf{¿Cuál es su complejidad espacial incluyendo la lista de salida?}
+    
+            $\Theta(n)$, esto se debe a la lista que declaramos \(outputList\), mientras la 
+            variable \(acumulado\) que se va actualizando y sumando con cada iteracion 
+            del ciclo \(for\), solo alamcena un unico resultado, cuyo espacio es de
+            \(S(1)\).
+            
+    \item \textbf{¿Cuál sería su complejidad espacial si excluyéramos la lista de salida?}
+    
+            Terminaria siendo de $\Theta(1)$ puesto que las variables declaradas, incluyendo el 
+            acumulador y el indice del ciclo, ocupan una cantidad constante de memoria.
+
+            Esta tecninca se conoce como \textit{in-place} y permite reducir el espacio adicional
+            a $\Theta(1)$
+            
+    \item \textbf{¿Sería posible resolver el problema sin declarar una lista adicional?}
+    
+            Si es posible, solo seria necesario actualizar los valores de la lista
+            de entrada (\(Nums\)).
+
+    \begin{lstlisting}[language=Python, caption=Running Sum: In-Place algorithm]
+    def running_sum_noList(nums: list[int]) -> list[int]:
+        acumulado = 0
+    
+        for i in range(len(nums)):
+            acumulado += nums[i]
+            nums[i] = acumulado
+        
+        return nums
+    \end{lstlisting}
+            
+    \item ¿Por qué sería imposible resolver este problema en un tiempo inferior a 
+        \(O(n)\) en el peor caso?\\
+            La principal razon es porque necesitamos recorrer si o si toda la lista para
+            hacer la suma de los elementos.
+                
+\end{itemize}
+
+\subsubsection{Lecciones aprendidas}
+
+\newpage
+\subsection{Contains Duplicate}
+\subsection{Enunciado del problema}
+Dado un arreglo de enteros $Nums$, devuelve $True$ si existe al menos un valor que aparece dos o mas
+veces en un arreglo. Devuelve $False$ si todos sus elementos son distintos.
+
+Ejemplo:
+\begin{center}
+    \textbf{Entrada}: [1, 1, 1, 3, 3, 4, 3, 2, 4, 2]\\
+    \textbf{Salida}: $True$
+\end{center}
+
+Restricciones:
+\begin{center}
+    $1 \leq n \leq 10 ^ 5$\\
+    $-10 ^ 9 \leq nums[i] \leq 10 ^ 9$
+\end{center}
+
+\subsubsection{Razonamiento Inicial}
+
+
+\subsubsection{Pseudocodigo}
+
+
+\subsubsection{Codigo}
+
+
+\subsubsection{Analisis de Complejidad}
+
+
+\subsubsection{Optimizacion Algoritmica}
+
+
+\subsubsection{Preguntas de razonamiento}
+
+
+\subsubsection{Lecciones aprendidas}
+
+\end{document}
