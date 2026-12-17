@@ -7,6 +7,9 @@
 \usepackage[ruled, vlined, linesnumbered]{algorithm2e}
 \usepackage{listings}
 
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18} % En el preámbulo
+
 
 \begin{document}
 \begin{titlepage}
@@ -45,11 +48,51 @@ Cada sección estará documentada con el siguiente formato:
 Siéntase libre de usar este documento para el uso que usted guste.
 
 \section{Complejidad Algorítmica}
-En esta seccion abordaremos la complejidad algoritmica que podemos tener.
+En esta seccion abordaremos la complejidad algoritmica que podemos tener.\\
+
+\begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={Complejidad Temporal},
+        xlabel={Tamaño de entrada ($n$)},
+        ylabel={Operaciones},
+        xmin=0, xmax=10,
+        ymin=0, ymax=30,
+        axis lines=left, % Ejes solo abajo y a la izquierda
+        legend pos=north west,
+        grid=major,
+        width=10cm,
+        height=7cm
+    ]
+    
+    % O(1) - Constante
+    \addplot[color=green!60!black, thick, domain=0:10] {2};
+    \addlegendentry{$O(1)$}
+    
+    % O(log n) - Logarítmica
+    \addplot[color=blue, thick, domain=0.1:10, samples=100] {ln(x)/ln(2)};
+    \addlegendentry{$O(\log n)$}
+    
+    % O(n) - Lineal
+    \addplot[color=orange, very thick, domain=0:10] {x};
+    \addlegendentry{$O(n)$}
+    
+    % O(nlog n) - Linealítmica
+    \addplot[color=purple, thick, domain=0.1:10, samples=100] {x * (ln(x)/ln(2))};
+    \addlegendentry{$O(n \log n)$}
+    
+    % O(n^2) - Cuadrática
+    \addplot[color=red, thick, domain=0:10, samples=100] {x^2};
+    \addlegendentry{$O(n^2)$}
+    
+    \end{axis}
+    \end{tikzpicture}
+\end{center}
+
 
 \newpage
 \section{Nivel 1 - Logica algortimica}
-\subsection{Running Sum of 1d Array}
+\subsection{1480 -- Running Sum of 1d Array}
 \subsubsection{Descripción del Problema}
 Dado un arreglo de enteros (nums) devuelve un arreglo donde cada posición contiene la
 suma acumulada de los elementos desde el inicio hasta la posición.\\
@@ -86,15 +129,26 @@ Contenido
 \newpage
 \subsubsection{Código}
 \begin{lstlisting}[language=Python, caption=Running Sum of 1D Array]
-def return_sum(nums: list[int]) -> list[int]:
-    accumulated = 0
-    output_list = []
+    class Solution:
+        def runningSumOf1dArray(self, nums: list[int]) -> list[int]:
+            accumulated = 0
+            output_list = []
+    
+            for i in range(len(nums)):
+                accumulated += nums[i]
+                output_list.append(accumulated)
+    
+            return output_list
+    
+        def inPlaceRunningSumOf1dArray(self, nums: list[int]) -> list[int]:
+            accumulated = 0
+    
+            for i in range(len(nums)):
+                accumulated += nums[i]
+                nums[i] = accumulated
+    
+            return nums
 
-    for i in range(len(nums)):
-        accumulated += nums[i]
-        output_list.append(accumulated)
-
-    return output_list
 \end{lstlisting}
 
 
@@ -105,7 +159,7 @@ def return_sum(nums: list[int]) -> list[int]:
 
 
 \subsubsection{Preguntas de razonamiento}
-\begin{itemize}
+\begin{enumerate}
     \item \textbf{¿Cuál es la complejidad temporal de tu algoritmo y por qué?}
     
             $\Theta(n)$, esto se debe al unico ciclo lineal que hay, el cual recorre todo
@@ -132,7 +186,7 @@ def return_sum(nums: list[int]) -> list[int]:
             de entrada (\(Nums\)).
 
     \begin{lstlisting}[language=Python, caption=Running Sum: In-Place algorithm]
-    def running_sum_noList(nums: list[int]) -> list[int]:
+    def inPLaceRunningSum(nums: list[int]) -> list[int]:
         acumulado = 0
     
         for i in range(len(nums)):
@@ -144,15 +198,15 @@ def return_sum(nums: list[int]) -> list[int]:
             
     \item ¿Por qué sería imposible resolver este problema en un tiempo inferior a 
         \(O(n)\) en el peor caso?\\
-            La principal razon es porque necesitamos recorrer si o si toda la lista para
+            La principal razón es porque necesitamos recorrer si o si toda la lista para
             hacer la suma de los elementos.
                 
-\end{itemize}
+\end{enumerate}
 
 \subsubsection{Lecciones aprendidas}
 
 \newpage
-\subsection{Contains Duplicate}
+\subsection{217 -- Contains Duplicate}
 \subsection{Enunciado del problema}
 Dado un arreglo de enteros $Nums$, devuelve $True$ si existe al menos un valor que aparece dos o mas
 veces en un arreglo. Devuelve $False$ si todos sus elementos son distintos.
@@ -172,21 +226,191 @@ Restricciones:
 \subsubsection{Razonamiento Inicial}
 
 
+
+\subsubsection{Pseudocodigo}
+\begin{algorithm}[H]
+    \SetAlgoLined
+    \KwData{Lista de elementos $Nums$}
+    \KwResult{Dato Booleano}
+    $visited \leftarrow set()$\;
+    $i \leftarrow 0$\;
+    $flag \leftarrow Flase$\;
+
+    \While{$i < nums.length$ and $flag == False$}{
+        \If{$nums[i]$ in $visited$}{
+            $flag \leftarrow True$\;
+        }
+        \Else{
+            $add(visited, nums[i])$\;
+        }
+    }
+
+    \Return{$flag$}
+    \caption{Contains Duplicate}
+\end{algorithm}
+
+\newpage
+\subsubsection{Código}
+\begin{lstlisting}[language=Python, caption=Contains Duplicate]
+    class Solution:
+       
+        def containsDuplicate(self, nums: list[int]) -> bool:
+            visited = set()
+            i = 0
+            flag = False
+    
+            while (i < len(nums)) and (flag == False):
+                if nums[i] in visited:
+                    flag = True
+                else:
+                    visited.add(nums[i])
+                    i += 1
+    
+            return flag
+\end{lstlisting}
+
+
+\subsubsection{Analisis de Complejidad}
+\begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        title={Complejidad Temporal},
+        xlabel={Tamaño de entrada ($n$)},
+        ylabel={Operaciones},
+        xmin=0, xmax=10,
+        ymin=0, ymax=30,
+        axis lines=left, % Ejes solo abajo y a la izquierda
+        legend pos=north west,
+        grid=major,
+        width=10cm,
+        height=7cm
+    ]
+    
+    % O(1) - Constante
+    \addplot[color=green!60!black, thick, domain=0:10] {2};
+    \addlegendentry{$O(1)$}
+    
+    % O(log n) - Logarítmica
+    \addplot[color=blue, thick, domain=0.1:10, samples=100] {ln(x)/ln(2)};
+    \addlegendentry{$O(\log n)$}
+    
+    % O(n) - Lineal
+    \addplot[color=orange, very thick, domain=0:10] {x};
+    \addlegendentry{$O(n)$}
+    
+    
+    \end{axis}
+    \end{tikzpicture}
+\end{center}
+
+\newpage
+\subsubsection{Optimización Algorítmica}
+No aplica de momento...\\
+
+\subsubsection{Preguntas de razonamiento}
+\begin{enumerate}
+    \item \textbf{¿Cuál fue tu razonamiento inicial para resolver el problema?}\\
+    Usar una estructura de datos que no acepte duplicados \((Set)\) y comparar si el tamaño de este coincide con el arreglo dado.
+
+    \item \textbf{¿Cuál es la complejidad temporal en el mejor y peor caso?}\\
+    \textsc{Mejor} caso \(O(1)\), depende de que el duplicado de un elemento este adyacente. Y 
+    también del tamaño del arreglo dado, si el arreglo contiene un solo elemento es 
+    \(O(1)\):
+    $$T_{best} \in \Theta(1)$$
+
+    \textsc{Peor} caso \(O(n)\) ya que se recorre hasta encontrar el primer elemento 
+    repetido.
+    $$T_{worst} \in \Theta(n)$$
+
+    \item \textbf{¿Cuál es la complejidad espacial de tu algoritmo}\\
+    Es de \textbf{\(O(1)\)} en el mejor caso ya que solo necesitamos un elemento dentro del set. En el peor caso es de \(O(n)\) ya que el set seguirá creciendo dependiendo de si no hay otro repetido.
+
+    \item ¿Es necesario recorrer siempre todos los elementos del arreglo?\\
+    Depende de si el duplicado de un elemento esta al final o al inicio del arreglo
+
+    \item \textbf{¿Tu algoritmo sería suficientemente eficiente para procesar \(10^5\) 
+    elementos?}\\
+    Si, ya que no recorremos todo el arreglo agregando todos los elementos al set.
+
+    \item \textbf{¿Existe alguna forma de mejorar su eficiencia temporal o espacial?}\\
+
+    \item \textbf{¿Cuál sería la cota inferior temporal del problema en el peor caso y por qué?}
+\end{enumerate}
+
+\subsubsection{Concoimientos aprendidos}
+\begin{itemize}
+    \item Prefix Sum
+    \item In-Place Algorithms
+    \item Hash Sets
+    \item Early Termination
+    \item Analisis asisntotico por casos
+\end{itemize}
+
+
+\newpage
+\subsection{242 -- Valid Anagram}
+\subsubsection{Enunciado del problema}
+Dados dos cadenas de caracteres \(s\) y \(t\), devuelve \(True\) si \(t\) es un anagrama de 
+\(s\) y \(False\) en caso contrario.\\
+
+\begin{center}
+    \textsc{Descripcion}:
+    Un \texttt{ANAGRAMA} es una palabra formada reorganizando los caracteres de otra palabra, 
+    utilizando exactamente las mismas letras y sus respectivas frecuencias.\\
+
+    
+    \textbf{Entrada A}: $s = listen$\\
+    \textbf{Entrada B}: $t = silent$\\
+    \textbf{Salida}: \(True\)\\
+\end{center}
+
+\subsubsection{Razonamiento Inicial}
+
+
 \subsubsection{Pseudocodigo}
 
 
 \subsubsection{Codigo}
 
 
-\subsubsection{Analisis de Complejidad}
+\subsubsection{Analisis de complejidad}
 
-
-\subsubsection{Optimizacion Algoritmica}
+\subsubsection{Optimizacion algoritmica}
 
 
 \subsubsection{Preguntas de razonamiento}
-
+\begin{enumerate}
+    \item ?
+\end{enumerate}
 
 \subsubsection{Lecciones aprendidas}
+
+\newpage
+\subsection{nuevo}
+\subsubsection{Enunciado del problema}
+
+\subsubsection{Razonamiento Inicial}
+
+
+\subsubsection{Pseudocodigo}
+
+
+\subsubsection{Codigo}
+
+
+\subsubsection{Analisis de complejidad}
+
+\subsubsection{Optimizacion algoritmica}
+
+
+\subsubsection{Preguntas de razonamiento}
+\begin{enumerate}
+    \item ?
+\end{enumerate}
+
+\subsubsection{Lecciones aprendidas}
+
+
+
 
 \end{document}
